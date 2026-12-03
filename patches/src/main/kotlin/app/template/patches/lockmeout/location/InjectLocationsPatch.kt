@@ -19,7 +19,7 @@ val injectLocationsPatch = bytecodePatch(
     val presetsOption by stringOption(
         key = "locationPresets",
         title = "Location presets",
-        description = "Format: Name:lat,lng,radius;... (use | between lists)",
+        description = "Format: Name:lat|lng|radius;... (add multiple chips with +)",
         default = "",
     )
 
@@ -54,26 +54,22 @@ private fun escapeSmaliString(value: String): String =
     value.replace("\\", "\\\\").replace("\"", "\\\"")
 
 private fun validatePresetsSyntax(raw: String) {
-    for (chunk in raw.split("|")) {
+    for (chunk in raw.split(";")) {
         val trimmed = chunk.trim()
         if (trimmed.isEmpty()) continue
         val colonIndex = trimmed.indexOf(':')
-        require(colonIndex > 0) { "Invalid preset format '$trimmed' (expected Name:lat,lng,radius)" }
+        require(colonIndex > 0) { "Invalid preset format '$trimmed' (expected Name:lat|lng|radius)" }
         val name = trimmed.substring(0, colonIndex).trim()
-        val points = trimmed.substring(colonIndex + 1).trim()
-        require(name.isNotEmpty() && points.isNotEmpty()) { "Missing name or coordinates in '$trimmed'" }
+        val coordsPart = trimmed.substring(colonIndex + 1).trim()
+        require(name.isNotEmpty() && coordsPart.isNotEmpty()) { "Missing name or coordinates in '$trimmed'" }
 
-        for (point in points.split(";")) {
-            val p = point.trim()
-            if (p.isEmpty()) continue
-            val parts = p.split(",")
-            require(parts.size == 3) { "Expected lat,lng,radius in '$p'" }
-            val lat = parts[0].trim().toDouble()
-            val lng = parts[1].trim().toDouble()
-            val radius = parts[2].trim().toFloat()
-            require(lat in -90.0..90.0) { "Latitude out of range: $lat" }
-            require(lng in -180.0..180.0) { "Longitude out of range: $lng" }
-            require(radius > 0f) { "Radius must be > 0: $radius" }
-        }
+        val parts = coordsPart.split("|")
+        require(parts.size == 3) { "Expected lat|lng|radius in '$coordsPart'" }
+        val lat = parts[0].trim().toDouble()
+        val lng = parts[1].trim().toDouble()
+        val radius = parts[2].trim().toFloat()
+        require(lat in -90.0..90.0) { "Latitude out of range: $lat" }
+        require(lng in -180.0..180.0) { "Longitude out of range: $lng" }
+        require(radius > 0f) { "Radius must be > 0: $radius" }
     }
 }

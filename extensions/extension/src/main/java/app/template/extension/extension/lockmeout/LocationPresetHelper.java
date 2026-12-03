@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @SuppressWarnings("unused")
@@ -100,64 +101,59 @@ public final class LocationPresetHelper {
     }
 
     private static Map<String, JSONArray> parsePresetString(String raw) throws JSONException {
-        Map<String, JSONArray> result = new HashMap<>();
-        String[] listChunks = raw.split("\\|");
+        Map<String, JSONArray> result = new LinkedHashMap<>();
+        String[] entries = raw.split(";");
 
-        for (String chunk : listChunks) {
-            String trimmedChunk = chunk.trim();
-            if (trimmedChunk.isEmpty()) continue;
+        for (String entry : entries) {
+            String trimmedEntry = entry.trim();
+            if (trimmedEntry.isEmpty()) continue;
 
-            int colonIdx = trimmedChunk.indexOf(':');
+            int colonIdx = trimmedEntry.indexOf(':');
             if (colonIdx <= 0) {
-                throw new IllegalArgumentException("Invalid preset list (expected Name:lat,lng,radius): " + trimmedChunk);
+                throw new IllegalArgumentException("Invalid preset entry (expected name:lat|lng|rad): " + trimmedEntry);
             }
 
-            String listName = trimmedChunk.substring(0, colonIdx).trim();
-            String pointsPart = trimmedChunk.substring(colonIdx + 1).trim();
-            if (listName.isEmpty() || pointsPart.isEmpty()) {
-                throw new IllegalArgumentException("Empty list name or coordinates in: " + trimmedChunk);
+            String listName = trimmedEntry.substring(0, colonIdx).trim();
+            String coordsPart = trimmedEntry.substring(colonIdx + 1).trim();
+            if (listName.isEmpty() || coordsPart.isEmpty()) {
+                throw new IllegalArgumentException("Empty list name or coordinates in: " + trimmedEntry);
             }
 
-            JSONArray locationsArray = new JSONArray();
-            String[] pointChunks = pointsPart.split(";");
-            for (String point : pointChunks) {
-                String p = point.trim();
-                if (p.isEmpty()) continue;
-
-                String[] parts = p.split(",");
-                if (parts.length != 3) {
-                    throw new IllegalArgumentException("Expected lat,lng,radius but got: " + p);
-                }
-
-                double lat = Double.parseDouble(parts[0].trim());
-                double lng = Double.parseDouble(parts[1].trim());
-                float radius = Float.parseFloat(parts[2].trim());
-
-                if (Double.isNaN(lat) || lat < -90.0 || lat > 90.0) {
-                    throw new IllegalArgumentException("Latitude out of range (-90..90): " + lat);
-                }
-                if (Double.isNaN(lng) || lng < -180.0 || lng > 180.0) {
-                    throw new IllegalArgumentException("Longitude out of range (-180..180): " + lng);
-                }
-                if (Float.isNaN(radius) || radius <= 0.0f) {
-                    throw new IllegalArgumentException("Radius must be > 0: " + radius);
-                }
-
-                JSONObject latLngObj = new JSONObject();
-                latLngObj.put("latitude", lat);
-                latLngObj.put("longitude", lng);
-
-                JSONObject locObj = new JSONObject();
-                locObj.put("latLng", latLngObj);
-                locObj.put("radius", radius);
-
-                locationsArray.put(locObj);
+            String[] parts = coordsPart.split("\\|");
+            if (parts.length != 3) {
+                throw new IllegalArgumentException("Expected lat|lng|rad but got: " + coordsPart);
             }
 
-            if (locationsArray.length() > 0) {
+            double lat = Double.parseDouble(parts[0].trim());
+            double lng = Double.parseDouble(parts[1].trim());
+            float radius = Float.parseFloat(parts[2].trim());
+
+            if (Double.isNaN(lat) || lat < -90.0 || lat > 90.0) {
+                throw new IllegalArgumentException("Latitude out of range (-90..90): " + lat);
+            }
+            if (Double.isNaN(lng) || lng < -180.0 || lng > 180.0) {
+                throw new IllegalArgumentException("Longitude out of range (-180..180): " + lng);
+            }
+            if (Float.isNaN(radius) || radius <= 0.0f) {
+                throw new IllegalArgumentException("Radius must be > 0: " + radius);
+            }
+
+            JSONObject latLngObj = new JSONObject();
+            latLngObj.put("latitude", lat);
+            latLngObj.put("longitude", lng);
+
+            JSONObject locObj = new JSONObject();
+            locObj.put("latLng", latLngObj);
+            locObj.put("radius", radius);
+
+            JSONArray locationsArray = result.get(listName);
+            if (locationsArray == null) {
+                locationsArray = new JSONArray();
                 result.put(listName, locationsArray);
             }
+            locationsArray.put(locObj);
         }
+
         return result;
     }
 }
