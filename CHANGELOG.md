@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/AJcubes/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-03)
+
+### ✨ New Features
+
+* add location to LockMeOut (hopefully) ([0375771](https://github.com/AJcubes/morphe-patches/commit/0375771e8358c8cb8f1059c4bfbefa63dcbb31c0))
+
 ## [1.13.0](https://github.com/AJcubes/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-02)
 
 ### ✨ New Features
