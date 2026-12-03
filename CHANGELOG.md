@@ -1,3 +1,9 @@
+## [1.16.0](https://github.com/AJcubes/morphe-patches/compare/v1.15.0...v1.16.0) (2026-12-03)
+
+### ✨ New Features
+
+* fix LockMeOut location Fingerprints.kt ([d88c9e6](https://github.com/AJcubes/morphe-patches/commit/d88c9e67c70d7ccd736f88388a38b6cd7f4be8cf))
+
 ## [1.15.0](https://github.com/AJcubes/morphe-patches/compare/v1.14.0...v1.15.0) (2026-12-03)
 
 ### ✨ New Features
