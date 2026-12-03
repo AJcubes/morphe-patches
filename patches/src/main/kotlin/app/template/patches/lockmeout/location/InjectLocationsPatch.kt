@@ -15,6 +15,7 @@ val injectLocationsPatch = bytecodePatch(
     default = false,
 ) {
     compatibleWith(LOCKMEOUT_COMPATIBILITY)
+    extendWith("extensions/extension.mpe")
 
     val presetsOption by stringOption(
         key = "locationPresets",
