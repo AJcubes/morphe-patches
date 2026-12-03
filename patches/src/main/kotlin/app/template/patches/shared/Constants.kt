@@ -6,6 +6,9 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
+    const val LOCKMEOUT_PACKAGE_NAME = "com.teqtic.lockmeout"
+    const val LOCKMEOUT_PREF_LOCATION_LISTS = "jsonListLocationLists"
+
     val LOCKMEOUT_COMPATIBILITY = Compatibility(
         name = "LockMeOut",
         packageName = "com.teqtic.lockmeout",
