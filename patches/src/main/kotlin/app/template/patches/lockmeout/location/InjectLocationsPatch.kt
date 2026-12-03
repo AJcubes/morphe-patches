@@ -19,7 +19,7 @@ val injectLocationsPatch = bytecodePatch(
     val presetsOption by stringOption(
         key = "locationPresets",
         title = "Location presets",
-        description = "Format: Name:lat|lng|radius;... (add multiple chips with +)",
+        description = "Format: name:lat|lng|rad;name:lat|lng|rad",
         default = "",
     )
 
@@ -39,7 +39,7 @@ val injectLocationsPatch = bytecodePatch(
         method.addInstructionsWithLabels(
             0,
             """
-            invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->l()Landroidx/fragment/app/AbstractActivityC0246j;
+            invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->l()Landroidx/fragment/app/j;
             move-result-object v$ctxReg
             if-eqz v$ctxReg, :skip_presets
             const-string v$presetsReg, "$escapedRaw"
@@ -54,20 +54,24 @@ private fun escapeSmaliString(value: String): String =
     value.replace("\\", "\\\\").replace("\"", "\\\"")
 
 private fun validatePresetsSyntax(raw: String) {
-    for (chunk in raw.split(";")) {
-        val trimmed = chunk.trim()
+    for (entry in raw.split(";")) {
+        val trimmed = entry.trim()
         if (trimmed.isEmpty()) continue
+
         val colonIndex = trimmed.indexOf(':')
-        require(colonIndex > 0) { "Invalid preset format '$trimmed' (expected Name:lat|lng|radius)" }
+        require(colonIndex > 0) { "Invalid preset format '$trimmed' (expected name:lat|lng|rad)" }
+
         val name = trimmed.substring(0, colonIndex).trim()
         val coordsPart = trimmed.substring(colonIndex + 1).trim()
         require(name.isNotEmpty() && coordsPart.isNotEmpty()) { "Missing name or coordinates in '$trimmed'" }
 
         val parts = coordsPart.split("|")
-        require(parts.size == 3) { "Expected lat|lng|radius in '$coordsPart'" }
+        require(parts.size == 3) { "Expected lat|lng|rad in '$coordsPart'" }
+
         val lat = parts[0].trim().toDouble()
         val lng = parts[1].trim().toDouble()
         val radius = parts[2].trim().toFloat()
+
         require(lat in -90.0..90.0) { "Latitude out of range: $lat" }
         require(lng in -180.0..180.0) { "Longitude out of range: $lng" }
         require(radius > 0f) { "Radius must be > 0: $radius" }
