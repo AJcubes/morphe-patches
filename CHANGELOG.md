@@ -1,3 +1,9 @@
+## [1.19.0](https://github.com/AJcubes/morphe-patches/compare/v1.18.0...v1.19.0) (2026-12-03)
+
+### ✨ New Features
+
+* fix LockMeOut app catching on location (helper .java file misconfiguration) again! ([48b449e](https://github.com/AJcubes/morphe-patches/commit/48b449e2497debf40d98bdf0348175f31f16875b))
+
 ## [1.18.0](https://github.com/AJcubes/morphe-patches/compare/v1.17.0...v1.18.0) (2026-12-03)
 
 ### ✨ New Features
