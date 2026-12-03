@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "patches": [
     {
       "name": "Cricbuzz Disable Ads",
@@ -129,7 +129,7 @@
         {
           "key": "locationPresets",
           "title": "Location presets",
-          "description": "Format: Name:lat|lng|radius;... (add multiple chips with +)",
+          "description": "Format: name:lat|lng|rad;name:lat|lng|rad",
           "required": false,
           "type": "kotlin.String",
           "default": "",
