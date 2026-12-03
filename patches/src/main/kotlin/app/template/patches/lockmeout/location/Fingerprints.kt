@@ -6,12 +6,11 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 object ChooseLocationsOnCreateDialogFingerprint : Fingerprint(
     definingClass = "Lcom/teqtic/lockmeout/ui/dialogs/ChooseLocationsDialog;",
+    accessFlags = listOf(AccessFlags.PUBLIC),
     returnType = "Landroid/app/Dialog;",
-    accessFlags = listOf(AccessFlags.PROTECTED),
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(
         string("LockMeOut.ChooseLocationsDialog"),
         string("jsonListLocationLists"),
-        string("locationDialogMapType"),
     ),
 )
