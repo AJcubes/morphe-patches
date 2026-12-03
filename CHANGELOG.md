@@ -1,3 +1,9 @@
+## [1.15.0](https://github.com/AJcubes/morphe-patches/compare/v1.14.0...v1.15.0) (2026-12-03)
+
+### ✨ New Features
+
+* fix LockMeOut location patch config ([fe6e5cb](https://github.com/AJcubes/morphe-patches/commit/fe6e5cb4f4d44d8adf61995dc2a8a86e51010ca6))
+
 ## [1.14.0](https://github.com/AJcubes/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-03)
 
 ### ✨ New Features
