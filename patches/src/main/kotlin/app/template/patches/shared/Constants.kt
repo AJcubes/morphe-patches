@@ -46,7 +46,7 @@ object Constants {
     val COLORCLASH_COMPATIBILITY = Compatibility(
         name = "Color Clash",
         packageName = "com.playakor.clashofcolor",
-        // apkFileType = ApkFileType.APK,
+        apkFileType = ApkFileType.APK,
         appIconColor = 0x3af7fc,
         targets = listOf(
             AppTarget(version = "1.28.0")
