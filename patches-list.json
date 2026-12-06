@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "patches": [
     {
       "name": "Cricbuzz Disable Ads",
@@ -235,7 +235,7 @@
           "packageName": "com.playakor.clashofcolor",
           "name": "Color Clash",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": null,
           "appIconColor": "#3AF7FC",
           "signatures": null,
           "formFactor": "MOBILE",
