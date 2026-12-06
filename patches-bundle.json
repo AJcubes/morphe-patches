@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-06T08:35:03",
-  "description": "## [1.23.0](https://github.com/AJcubes/morphe-patches/compare/v1.22.0...v1.23.0) (2026-12-06)\n\n### ✨ New Features\n\n* add Color Clash patch - no buying limit (fix .xapk or smth) ([233832a](https://github.com/AJcubes/morphe-patches/commit/233832a45b2f46035f3c9959d3cd579650e36c63))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.23.0/patches-1.23.0.mpp",
+  "created_at": "2026-12-06T08:41:46",
+  "description": "## [1.24.0](https://github.com/AJcubes/morphe-patches/compare/v1.23.0...v1.24.0) (2026-12-06)\n\n### ✨ New Features\n\n* Color Clash patch (.apk testing) ([d93c9c7](https://github.com/AJcubes/morphe-patches/commit/d93c9c7b0df13659ccfbe1e592479542995cd11d))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.24.0/patches-1.24.0.mpp",
   "signature_download_url": "",
-  "version": "1.23.0"
+  "version": "1.24.0"
 }
