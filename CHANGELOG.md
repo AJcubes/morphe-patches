@@ -1,3 +1,9 @@
+## [1.22.0](https://github.com/AJcubes/morphe-patches/compare/v1.21.0...v1.22.0) (2026-12-06)
+
+### ✨ New Features
+
+* add Color Clash patch - no buying limit ([c2db72c](https://github.com/AJcubes/morphe-patches/commit/c2db72c80d406447b907072e59e48dbbe95dec20))
+
 ## [1.21.0](https://github.com/AJcubes/morphe-patches/compare/v1.20.0...v1.21.0) (2026-12-04)
 
 ### ✨ New Features
