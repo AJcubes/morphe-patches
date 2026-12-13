@@ -1,3 +1,9 @@
+## [1.28.0](https://github.com/AJcubes/morphe-patches/compare/v1.27.0...v1.28.0) (2026-12-13)
+
+### ✨ New Features
+
+* add Beaky News (testing hopefully working) ([744ac89](https://github.com/AJcubes/morphe-patches/commit/744ac895685445c6e8e08d2cfc62ce0b80153739))
+
 ## [1.27.0](https://github.com/AJcubes/morphe-patches/compare/v1.26.0...v1.27.0) (2026-12-10)
 
 ### ✨ New Features
