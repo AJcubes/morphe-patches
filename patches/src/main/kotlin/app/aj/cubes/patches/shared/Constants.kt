@@ -47,7 +47,7 @@ object Constants {
         name = "Beaky News",
         packageName = "net.smartlauncher.beakynews",
         apkFileType = ApkFileType.XAPK,
-        appIconColor = 0x7C4DFF,
+        appIconColor = 0x4D658B,
         targets = listOf(
             AppTarget(version = "6.6 build 026")
         )
