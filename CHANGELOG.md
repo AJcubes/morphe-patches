@@ -1,3 +1,9 @@
+## [1.32.0](https://github.com/AJcubes/morphe-patches/compare/v1.31.0...v1.32.0) (2026-12-18)
+
+### ✨ New Features
+
+* update universal MicroG Integration patch for better matching across obfuscated R8 (hopefully closing https://github.com/AJcubes/morphe-patches/issues/7) ([c1a4bbd](https://github.com/AJcubes/morphe-patches/commit/c1a4bbd09684ea4cfbdb95591907315586d0afba))
+
 ## [1.31.0](https://github.com/AJcubes/morphe-patches/compare/v1.30.0...v1.31.0) (2026-12-16)
 
 ### ✨ New Features
