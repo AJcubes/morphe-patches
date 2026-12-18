@@ -661,53 +661,18 @@ val gmsCorePatch = bytecodePatch(
 
         activityClassSuffix = mainActivityName
 
-        val serviceCheckMatch = ServiceCheckFingerprint.methodOrNull
-        if (serviceCheckMatch == null) {
-            println("GmsCore diag: ServiceCheck -> NOT FOUND")
-        } else {
-            println("GmsCore diag: ServiceCheck -> MATCHED ${serviceCheckMatch.name} (regs=${serviceCheckMatch.implementation?.registerCount})")
-            serviceCheckMatch.addInstruction(0, "return-void")
-        }
-
-        val availabilityFingerprints = listOf(
-            "GooglePlayUtility" to GooglePlayUtilityFingerprint,
-            "IsGooglePlayServicesAvailable" to IsGooglePlayServicesAvailableFingerprint,
-            "IsGooglePlayServicesAvailableProguard" to IsGooglePlayServicesAvailableProguardFingerprint,
-            "IsGooglePlayServicesAvailableLight" to IsGooglePlayServicesAvailableLightFingerprint,
-            "IsGooglePlayServicesAvailableObfuscated" to IsGooglePlayServicesAvailableObfuscatedFingerprint,
-        )
-
-        availabilityFingerprints.forEach { (label, fp) ->
-            val match = fp.methodOrNull
-            if (match == null) {
-                println("GmsCore diag: $label -> NOT FOUND")
-            } else {
-                val params = match.parameters.joinToString(",") { it.type.toString() }
-                val regs = match.implementation?.registerCount
-                val locals = match.implementation?.registerCount?.minus(match.parameters.size)
-                println("GmsCore diag: $label -> MATCHED ${match.name}($params):${match.returnType} regs=$regs locals=$locals")
-                match.addInstruction(0, "return v0")
-                match.addInstruction(0, "const/4 v0, 0x0")
-            }
-        }
-
-        val sysReqMatches = SetIsSystemProviderRequiredFingerprint.matchAllOrNull()?.toList().orEmpty()
-        println("GmsCore diag: SetIsSystemProviderRequired -> matches=${sysReqMatches.size}")
+        ServiceCheckFingerprint.methodOrNull?.addInstruction(0, "return-void")
 
         listOf(
-            "Lcom/google/android/gms/common/GoogleApiAvailability;",
-            "Lcom/google/android/gms/common/GoogleApiAvailabilityLight;",
-        ).forEach { targetType ->
-            val cls = getAllClassesWithStrings().firstOrNull { c -> c.type == targetType }
-            if (cls == null) {
-                println("GmsCore diag: class $targetType -> MISSING (or no strings)")
-            } else {
-                cls.methods
-                    .filter { m -> m.returnType == "I" || m.name == "b" || m.name.contains("GooglePlayServices") }
-                    .forEach { m: Method ->
-                        val params = m.parameters.joinToString(",") { p -> p.type.toString() }
-                        println("GmsCore diag: $targetType->${m.name}($params):${m.returnType} flags=${m.accessFlags}")
-                    }
+            GooglePlayUtilityFingerprint,
+            IsGooglePlayServicesAvailableFingerprint,
+            IsGooglePlayServicesAvailableProguardFingerprint,
+            IsGooglePlayServicesAvailableLightFingerprint,
+            IsGooglePlayServicesAvailableObfuscatedFingerprint,
+        ).forEach { fp ->
+            fp.methodOrNull?.let { method ->
+                method.addInstruction(0, "return v0")
+                method.addInstruction(0, "const/4 v0, 0x0")
             }
         }
 
