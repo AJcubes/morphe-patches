@@ -661,20 +661,38 @@ val gmsCorePatch = bytecodePatch(
 
         activityClassSuffix = mainActivityName
 
-        ServiceCheckFingerprint.methodOrNull?.addInstruction(0, "return-void")
+        val serviceCheckMatch = ServiceCheckFingerprint.methodOrNull
+        if (serviceCheckMatch == null) {
+            println("GmsCore diag: ServiceCheck -> NOT FOUND")
+        } else {
+            println("GmsCore diag: ServiceCheck -> MATCHED ${serviceCheckMatch.name} (regs=${serviceCheckMatch.implementation?.registerCount})")
+            serviceCheckMatch.addInstruction(0, "return-void")
+        }
 
-        listOf(
-            GooglePlayUtilityFingerprint,
-            IsGooglePlayServicesAvailableFingerprint,
-            IsGooglePlayServicesAvailableProguardFingerprint,
-            IsGooglePlayServicesAvailableLightFingerprint,
-            IsGooglePlayServicesAvailableObfuscatedFingerprint
-        ).forEach { fp ->
-            fp.methodOrNull?.let { method ->
-                method.addInstruction(0, "return v0")
-                method.addInstruction(0, "const/4 v0, 0x0")
+        val availabilityFingerprints = listOf(
+            "GooglePlayUtility" to GooglePlayUtilityFingerprint,
+            "IsGooglePlayServicesAvailable" to IsGooglePlayServicesAvailableFingerprint,
+            "IsGooglePlayServicesAvailableProguard" to IsGooglePlayServicesAvailableProguardFingerprint,
+            "IsGooglePlayServicesAvailableLight" to IsGooglePlayServicesAvailableLightFingerprint,
+            "IsGooglePlayServicesAvailableObfuscated" to IsGooglePlayServicesAvailableObfuscatedFingerprint,
+        )
+
+        availabilityFingerprints.forEach { (label, fp) ->
+            val match = fp.methodOrNull
+            if (match == null) {
+                println("GmsCore diag: $label -> NOT FOUND")
+            } else {
+                val params = match.parameters.joinToString(",") { it.type.toString() }
+                val regs = match.implementation?.registerCount
+                val locals = match.implementation?.registerCount?.minus(match.parameters.size)
+                println("GmsCore diag: $label -> MATCHED ${match.name}($params):${match.returnType} regs=$regs locals=$locals")
+                match.addInstruction(0, "return v0")
+                match.addInstruction(0, "const/4 v0, 0x0")
             }
         }
+
+        val sysReqMatches = SetIsSystemProviderRequiredFingerprint.matchAllOrNull()?.toList().orEmpty()
+        println("GmsCore diag: SetIsSystemProviderRequired -> matches=${sysReqMatches.size}")
 
         SetIsSystemProviderRequiredFingerprint.matchAllOrNull()?.forEach { match ->
             val setIndex = match.instructionMatches.first().index
