@@ -1,3 +1,9 @@
+## [1.35.0](https://github.com/AJcubes/morphe-patches/compare/v1.34.0...v1.35.0) (2026-12-18)
+
+### ✨ New Features
+
+* MicroG Integration (logs again) ([246da18](https://github.com/AJcubes/morphe-patches/commit/246da18a3b0c7b6818c28a194578a725b1198dd3))
+
 ## [1.34.0](https://github.com/AJcubes/morphe-patches/compare/v1.33.0...v1.34.0) (2026-12-18)
 
 ### ✨ New Features
