@@ -1,3 +1,9 @@
+## [1.33.0](https://github.com/AJcubes/morphe-patches/compare/v1.32.0...v1.33.0) (2026-12-18)
+
+### ✨ New Features
+
+* update universal MicroG Integration patch with more logs for diagnosis ([d8e2d61](https://github.com/AJcubes/morphe-patches/commit/d8e2d619ca522788ce122627243378536a3fd77d))
+
 ## [1.32.0](https://github.com/AJcubes/morphe-patches/compare/v1.31.0...v1.32.0) (2026-12-18)
 
 ### ✨ New Features
