@@ -694,6 +694,23 @@ val gmsCorePatch = bytecodePatch(
         val sysReqMatches = SetIsSystemProviderRequiredFingerprint.matchAllOrNull()?.toList().orEmpty()
         println("GmsCore diag: SetIsSystemProviderRequired -> matches=${sysReqMatches.size}")
 
+        listOf(
+            "Lcom/google/android/gms/common/GoogleApiAvailability;",
+            "Lcom/google/android/gms/common/GoogleApiAvailabilityLight;",
+        ).forEach { targetType ->
+            val cls = getAllClassesWithStrings().firstOrNull { c -> c.type == targetType }
+            if (cls == null) {
+                println("GmsCore diag: class $targetType -> MISSING (or no strings)")
+            } else {
+                cls.methods
+                    .filter { m -> m.returnType == "I" || m.name == "b" || m.name.contains("GooglePlayServices") }
+                    .forEach { m: Method ->
+                        val params = m.parameters.joinToString(",") { p -> p.type.toString() }
+                        println("GmsCore diag: $targetType->${m.name}($params):${m.returnType} flags=${m.accessFlags}")
+                    }
+            }
+        }
+
         SetIsSystemProviderRequiredFingerprint.matchAllOrNull()?.forEach { match ->
             val setIndex = match.instructionMatches.first().index
             val sysReqReg = match.method.getInstruction<Instruction35c>(setIndex).registerD
