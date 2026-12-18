@@ -78,3 +78,13 @@ internal val SetIsSystemProviderRequiredFingerprint = Fingerprint(
         ),
     ),
 )
+
+/**
+ * Matches R8-obfuscated GoogleApiAvailability.isGooglePlayServicesAvailable(int, Context).
+ */
+internal val IsGooglePlayServicesAvailableObfuscatedFingerprint = Fingerprint(
+    definingClass = "Lcom/google/android/gms/common/GoogleApiAvailability;",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "I",
+    parameters = listOf("I", "Landroid/content/Context;"),
+)
