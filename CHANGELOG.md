@@ -1,3 +1,9 @@
+## [1.36.0](https://github.com/AJcubes/morphe-patches/compare/v1.35.0...v1.36.0) (2026-12-18)
+
+### ✨ New Features
+
+* MicroG Integration Universal patch to work better ([d66a07d](https://github.com/AJcubes/morphe-patches/commit/d66a07d079a5d3b1d7aea8c3ca73375b8f7c8854))
+
 ## [1.35.0](https://github.com/AJcubes/morphe-patches/compare/v1.34.0...v1.35.0) (2026-12-18)
 
 ### ✨ New Features
