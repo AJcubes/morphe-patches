@@ -75,23 +75,6 @@ val macroDroidProPatch = bytecodePatch(
             println("[MacroDroidProPatch] FAIL LimitFreeUse")
         }
 
-        // Keep loud until verified against k() instead of j()
-        val freeDaysRangeResult = runCatching { FreeDaysRangeFingerprint.method }
-        val freeDaysRangeMethod = freeDaysRangeResult.getOrNull()
-        if (freeDaysRangeMethod != null) {
-            val params = freeDaysRangeMethod.parameterTypes.joinToString(",")
-            println("[MacroDroidProPatch] DIAG FreeDaysRange -> ${freeDaysRangeMethod.definingClass}->${freeDaysRangeMethod.name}($params)")
-            freeDaysRangeMethod.addInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """.trimIndent(),
-            )
-        } else {
-            println("[MacroDroidProPatch] DIAG FreeDaysRange MISS (${freeDaysRangeResult.exceptionOrNull()?.message})")
-        }
-
         val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
         if (homeResumeMethod != null) {
             homeResumeMethod.addInstructions(

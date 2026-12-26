@@ -49,13 +49,3 @@ internal object LimitFreeUseFingerprint : Fingerprint(
     parameters = emptyList(),
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
 )
-
-internal object FreeDaysRangeFingerprint : Fingerprint(
-    returnType = "Z",
-    strings = listOf("lwats"),
-    filters = listOf(
-        opcode(Opcode.CMP_LONG),
-        opcode(Opcode.CMP_LONG),
-        opcode(Opcode.CMP_LONG),
-    ),
-)
