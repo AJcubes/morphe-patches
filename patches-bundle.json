@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T10:52:07",
-  "description": "## [1.43.0](https://github.com/AJcubes/morphe-patches/compare/v1.42.0...v1.43.0) (2026-12-26)\n\n### ✨ New Features\n\n* MacroDroid 6.4.2 further tests ([74e81fd](https://github.com/AJcubes/morphe-patches/commit/74e81fde3a16dbc52d56bc26692b88c44b01a079))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.43.0/patches-1.43.0.mpp",
+  "created_at": "2026-12-26T11:29:35",
+  "description": "## [1.44.0](https://github.com/AJcubes/morphe-patches/compare/v1.43.0...v1.44.0) (2026-12-26)\n\n### ✨ New Features\n\n* make MacroDroid resilient to upgrades ([19cbdd5](https://github.com/AJcubes/morphe-patches/commit/19cbdd5ab09cde7501eed7fb62bef3259e997b1b))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.44.0/patches-1.44.0.mpp",
   "signature_download_url": "",
-  "version": "1.43.0"
+  "version": "1.44.0"
 }
