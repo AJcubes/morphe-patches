@@ -1,3 +1,9 @@
+## [1.40.0](https://github.com/AJcubes/morphe-patches/compare/v1.39.0...v1.40.0) (2026-12-26)
+
+### ✨ New Features
+
+* fix MacroDroid tamper screen error ([b998e50](https://github.com/AJcubes/morphe-patches/commit/b998e50ecef528fdf66e27dd63d784307f271023))
+
 ## [1.39.0](https://github.com/AJcubes/morphe-patches/compare/v1.38.0...v1.39.0) (2026-12-26)
 
 ### ✨ New Features

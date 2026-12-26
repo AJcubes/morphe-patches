@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T04:04:08",
-  "description": "## [1.39.0](https://github.com/AJcubes/morphe-patches/compare/v1.38.0...v1.39.0) (2026-12-26)\n\n### ✨ New Features\n\n* fix small error in MacroDroid ([82c3a30](https://github.com/AJcubes/morphe-patches/commit/82c3a3064fb1544a6fcb5958be4768f3092c586a))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.39.0/patches-1.39.0.mpp",
+  "created_at": "2026-12-26T04:44:18",
+  "description": "## [1.40.0](https://github.com/AJcubes/morphe-patches/compare/v1.39.0...v1.40.0) (2026-12-26)\n\n### ✨ New Features\n\n* fix MacroDroid tamper screen error ([b998e50](https://github.com/AJcubes/morphe-patches/commit/b998e50ecef528fdf66e27dd63d784307f271023))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.40.0/patches-1.40.0.mpp",
   "signature_download_url": "",
-  "version": "1.39.0"
+  "version": "1.40.0"
 }
