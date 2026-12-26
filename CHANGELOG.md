@@ -1,3 +1,9 @@
+## [1.41.0](https://github.com/AJcubes/morphe-patches/compare/v1.40.0...v1.41.0) (2026-12-26)
+
+### ✨ New Features
+
+* bypass tamper warning page hopefully ([9630db5](https://github.com/AJcubes/morphe-patches/commit/9630db5db669b809b0b0a54f0731c63e8192a7c2))
+
 ## [1.40.0](https://github.com/AJcubes/morphe-patches/compare/v1.39.0...v1.40.0) (2026-12-26)
 
 ### ✨ New Features
