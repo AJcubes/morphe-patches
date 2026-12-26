@@ -1,3 +1,13 @@
+## [2.0.0](https://github.com/AJcubes/morphe-patches/compare/v1.48.0...v2.0.0) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+* Default GmsCore vendor changed from app.revanced.android.gms to app.morphe.android.gms; requires matching MicroG/GmsCore package.
+
+### ✨ New Features
+
+* default GmsCore vendor to app.morphe.android.gms ([1aa9403](https://github.com/AJcubes/morphe-patches/commit/1aa940304bcf8c26270335a93973ea2635a65bd8))
+
 ## [1.48.0](https://github.com/AJcubes/morphe-patches/compare/v1.47.0...v1.48.0) (2026-12-26)
 
 ### ✨ New Features
