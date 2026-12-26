@@ -21,7 +21,7 @@ val macroDroidProPatch = bytecodePatch(
     )
 
     execute {
-        val proStateField = "Ljtd\$c;->a:Ljtd;"
+        val proStateField = "Ljtd\$c;->a:Ljtd\$c;"
         ProStatusResolverFingerprint.method.addInstructions(
             0,
             """
