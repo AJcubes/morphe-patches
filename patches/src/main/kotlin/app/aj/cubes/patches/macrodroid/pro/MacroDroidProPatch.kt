@@ -7,10 +7,16 @@ import app.aj.cubes.patches.shared.signature.spoofSignatureVerificationPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 
+private fun <T> resolveLogged(label: String, block: () -> T): T? =
+    runCatching(block)
+        .onSuccess { println("[MacroDroidProPatch] FOUND $label -> $it") }
+        .onFailure { println("[MacroDroidProPatch] MISS  $label (${it.javaClass.simpleName}: ${it.message})") }
+        .getOrNull()
+
 @Suppress("unused")
 val macroDroidProPatch = bytecodePatch(
     name = "Unlock Pro",
-    description = "Unlocks Pro for MacroDroid - Device Automation (always up to date with latest version!)",
+    description = "Unlocks Pro for MacroDroid - Device Automation",
 ) {
     compatibleWith(MACRODROID_COMPATIBILITY)
 
@@ -21,72 +27,68 @@ val macroDroidProPatch = bytecodePatch(
     )
 
     execute {
-        val proStateField = "Ljtd\$c;->a:Ljtd\$c;"
-        ProStatusResolverFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object v0, $proStateField
-                return-object v0
-            """.trimIndent(),
+        val addDaysGetter = resolveLogged("AddDaysActivity.t1") { AddDaysHelperGetterFingerprint.method }
+        val dashboardGetter = resolveLogged("HomeDashboardFragment.p") { DashboardPremiumGetterFingerprint.method }
+        val resolverMethod = resolveLogged("ProStatusResolver") { ProStatusResolverFingerprint.method }
+        val tamperMethod = resolveLogged("TamperCheck") { TamperCheckFingerprint.method }
+        val homeResumeMethod = resolveLogged("NewHomeScreenActivity.onResume") { HomeScreenOnResumeFingerprint.method }
+
+        println(
+            "[MacroDroidProPatch] Anchor types: freeHelper=${addDaysGetter?.returnType ?: "NONE"}, " +
+                "premiumHandler=${dashboardGetter?.returnType ?: "NONE"}, " +
+                "resolverOwner=${resolverMethod?.definingClass ?: "NONE"}->${resolverMethod?.name}:${resolverMethod?.returnType ?: "NONE"}",
         )
 
-        TamperCheckFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """.trimIndent(),
-        )
+        if (resolverMethod != null) {
+            val rawReturn = resolverMethod.returnType
+            if (rawReturn.startsWith("L") && rawReturn.endsWith(";")) {
+                val baseType = rawReturn.dropLast(1)
+                val proStateField = "$baseType\$c;->a:$baseType\$c;"
+                println("[MacroDroidProPatch] HOOK  ProStatusResolver using $proStateField")
+                resolverMethod.addInstructions(
+                    0,
+                    """
+                        sget-object v0, $proStateField
+                        return-object v0
+                    """.trimIndent(),
+                )
+            } else {
+                println("[MacroDroidProPatch] SKIP  ProStatusResolver (unexpected returnType=$rawReturn)")
+            }
+        } else {
+            println("[MacroDroidProPatch] SKIP  ProStatusResolver (not matched)")
+        }
 
-        // 1. Stop HomeDashboardFragment.n() from instantiating y69 (expired free days bar)
-        FreeDaysExpiredCheckFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """,
-        )
+        if (tamperMethod != null) {
+            println("[MacroDroidProPatch] HOOK  TamperCheck -> ${tamperMethod.definingClass}->${tamperMethod.name}")
+            tamperMethod.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return v0
+                """.trimIndent(),
+            )
+        } else {
+            println("[MacroDroidProPatch] SKIP  TamperCheck (not matched)")
+        }
 
-        // 2. Treat free-use limits as inactive in kd7.m() (alarms/notifications)
-        LimitFreeUseCheckFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x1
-                return v0
-            """,
-        )
-
-        // 3. Defense-in-depth for kd7.k(ld7)
-        FreeDaysExpiredRangeFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """,
-        )
-
-        // 4. Prevent ch4.a(Context) from triggering C1("Wrong Key") -> svw = true
-        WrongKeyCheckFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """,
-        )
-
-        // 5. Self-heal existing 6.3.6 -> 6.4.2 installs that already persisted svw = true
-        HomeScreenOnResumeFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static {p0}, Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
-                move-result-object v0
-                invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences${'$'}Editor;
-                move-result-object v0
-                const-string v1, "svw"
-                const/4 v2, 0x0
-                invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
-                invoke-interface {v0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
-            """,
-        )
+        if (homeResumeMethod != null) {
+            println("[MacroDroidProPatch] HOOK  NewHomeScreenActivity.onResume (clear svw)")
+            homeResumeMethod.addInstructions(
+                0,
+                """
+                    invoke-static {p0}, Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+                    move-result-object v0
+                    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences${'$'}Editor;
+                    move-result-object v0
+                    const-string v1, "svw"
+                    const/4 v2, 0x0
+                    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences${'$'}Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences${'$'}Editor;
+                    invoke-interface {v0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
+                """.trimIndent(),
+            )
+        } else {
+            println("[MacroDroidProPatch] SKIP  NewHomeScreenActivity.onResume (not matched)")
+        }
     }
 }
