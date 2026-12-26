@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.42.0",
+  "version": "1.43.0",
   "patches": [
     {
       "name": "Cricbuzz Disable Ads",
@@ -58,7 +58,7 @@
     },
     {
       "name": "Inject Location Presets",
-      "description": "Adds preset lat/lng/radius locations into saved location lists for repatch-based setup.",
+      "description": "Adds preset lat/lng/radius locations into saved location lists for repatch-based setup  (always up to date with latest version!)",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -254,7 +254,7 @@
     },
     {
       "name": "Unlock Pro",
-      "description": "Unlocks Pro and Smart Launcher Pro status flags and closes the paywall activity.",
+      "description": "Unlocks Pro and Smart Launcher Pro status flags and closes the paywall activity (always up to date with latest version!)",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -281,7 +281,7 @@
     },
     {
       "name": "Unlock Pro",
-      "description": "Unlocks Pro for MacroDroid - Device Automation",
+      "description": "Unlocks Pro for MacroDroid - Device Automation (always up to date with latest version!)",
       "default": true,
       "category": null,
       "compatiblePackages": [

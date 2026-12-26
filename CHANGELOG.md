@@ -1,3 +1,9 @@
+## [1.43.0](https://github.com/AJcubes/morphe-patches/compare/v1.42.0...v1.43.0) (2026-12-26)
+
+### ✨ New Features
+
+* MacroDroid 6.4.2 further tests ([74e81fd](https://github.com/AJcubes/morphe-patches/commit/74e81fde3a16dbc52d56bc26692b88c44b01a079))
+
 ## [1.42.0](https://github.com/AJcubes/morphe-patches/compare/v1.41.0...v1.42.0) (2026-12-26)
 
 ### ✨ New Features
