@@ -50,15 +50,12 @@ internal object LimitFreeUseFingerprint : Fingerprint(
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
 )
 
-// Still needs a non-hardcoded discriminator from j(); logs loudly until verified.
 internal object FreeDaysRangeFingerprint : Fingerprint(
     returnType = "Z",
     strings = listOf("lwats"),
-)
-
-// Global INVOKE_VIRTUAL was too broad; keep it out of hooks until anchored to a real call/string.
-internal object FreeDaysExpiredFingerprint : Fingerprint(
-    returnType = "Z",
-    parameters = emptyList(),
-    strings = listOf("macrodroid_free_days_expired"),
+    filters = listOf(
+        opcode(Opcode.CMP_LONG),
+        opcode(Opcode.CMP_LONG),
+        opcode(Opcode.CMP_LONG),
+    ),
 )
