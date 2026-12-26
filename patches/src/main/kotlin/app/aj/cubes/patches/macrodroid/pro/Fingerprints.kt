@@ -19,3 +19,11 @@ object ProStatusResolverFingerprint : Fingerprint(
         opcode(Opcode.SGET_OBJECT),
     ),
 )
+
+// Lna9;->c()Z — tamper/superclass check tripped by SignatureHookApp.
+object TamperCheckFingerprint : Fingerprint(
+    definingClass = "Lna9;",
+    name = "c",
+    returnType = "Z",
+    parameters = listOf(),
+)

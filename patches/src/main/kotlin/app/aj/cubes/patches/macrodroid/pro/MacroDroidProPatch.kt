@@ -29,5 +29,13 @@ val macroDroidProPatch = bytecodePatch(
                 return-object v0
             """.trimIndent(),
         )
+
+        TamperCheckFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """.trimIndent(),
+        )
     }
 }
