@@ -1,3 +1,9 @@
+## [1.47.0](https://github.com/AJcubes/morphe-patches/compare/v1.46.0...v1.47.0) (2026-12-26)
+
+### ✨ New Features
+
+* make MacroDroid better for 2 fingerprints (-1 +1) ([891a637](https://github.com/AJcubes/morphe-patches/commit/891a63724303806327e7ef8a622aded69793b1ea))
+
 ## [1.46.0](https://github.com/AJcubes/morphe-patches/compare/v1.45.0...v1.46.0) (2026-12-26)
 
 ### ✨ New Features
