@@ -1,3 +1,9 @@
+## [1.39.0](https://github.com/AJcubes/morphe-patches/compare/v1.38.0...v1.39.0) (2026-12-26)
+
+### ✨ New Features
+
+* fix small error in MacroDroid ([82c3a30](https://github.com/AJcubes/morphe-patches/commit/82c3a3064fb1544a6fcb5958be4768f3092c586a))
+
 ## [1.38.0](https://github.com/AJcubes/morphe-patches/compare/v1.37.0...v1.38.0) (2026-12-26)
 
 ### ✨ New Features
