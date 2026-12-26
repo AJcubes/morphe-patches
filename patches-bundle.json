@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T12:03:59",
-  "description": "## [1.47.0](https://github.com/AJcubes/morphe-patches/compare/v1.46.0...v1.47.0) (2026-12-26)\n\n### ✨ New Features\n\n* make MacroDroid better for 2 fingerprints (-1 +1) ([891a637](https://github.com/AJcubes/morphe-patches/commit/891a63724303806327e7ef8a622aded69793b1ea))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.47.0/patches-1.47.0.mpp",
+  "created_at": "2026-12-26T12:20:13",
+  "description": "## [1.48.0](https://github.com/AJcubes/morphe-patches/compare/v1.47.0...v1.48.0) (2026-12-26)\n\n### ✨ New Features\n\n* make MacroDroid better (removed those two bad fingerprints) ([99d7fac](https://github.com/AJcubes/morphe-patches/commit/99d7face2734220c77c99f8595b6d836071c9890))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v1.48.0/patches-1.48.0.mpp",
   "signature_download_url": "",
-  "version": "1.47.0"
+  "version": "1.48.0"
 }
