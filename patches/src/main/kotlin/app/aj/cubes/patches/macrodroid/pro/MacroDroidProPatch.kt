@@ -32,9 +32,13 @@ val macroDroidProPatch = bytecodePatch(
         val resolverMethod = resolveLogged("ProStatusResolver") { ProStatusResolverFingerprint.method }
         val tamperMethod = resolveLogged("TamperCheck") { TamperCheckFingerprint.method }
         val homeResumeMethod = resolveLogged("NewHomeScreenActivity.onResume") { HomeScreenOnResumeFingerprint.method }
+        val limitFreeUseMethod = resolveLogged("LimitFreeUse") { LimitFreeUseFingerprint.method }
+        val freeDaysRangeMethod = resolveLogged("FreeDaysRange") { FreeDaysRangeFingerprint.method }
+        val freeDaysExpiredMethod = resolveLogged("FreeDaysExpired") { FreeDaysExpiredFingerprint.method }
 
+        val freeHelperType = addDaysGetter?.returnType
         println(
-            "[MacroDroidProPatch] Anchor types: freeHelper=${addDaysGetter?.returnType ?: "NONE"}, " +
+            "[MacroDroidProPatch] Anchor types: freeHelper=${freeHelperType ?: "NONE"}, " +
                 "premiumHandler=${dashboardGetter?.returnType ?: "NONE"}, " +
                 "resolverOwner=${resolverMethod?.definingClass ?: "NONE"}->${resolverMethod?.name}:${resolverMethod?.returnType ?: "NONE"}",
         )
@@ -70,6 +74,48 @@ val macroDroidProPatch = bytecodePatch(
             )
         } else {
             println("[MacroDroidProPatch] SKIP  TamperCheck (not matched)")
+        }
+
+        if (limitFreeUseMethod != null) {
+            println("[MacroDroidProPatch] HOOK  LimitFreeUse -> ${limitFreeUseMethod.definingClass}->${limitFreeUseMethod.name}")
+            limitFreeUseMethod.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x1
+                    return v0
+                """.trimIndent(),
+            )
+        } else {
+            println("[MacroDroidProPatch] SKIP  LimitFreeUse (not matched)")
+        }
+
+        if (freeDaysRangeMethod != null) {
+            println("[MacroDroidProPatch] HOOK  FreeDaysRange -> ${freeDaysRangeMethod.definingClass}->${freeDaysRangeMethod.name}")
+            freeDaysRangeMethod.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return v0
+                """.trimIndent(),
+            )
+        } else {
+            println("[MacroDroidProPatch] SKIP  FreeDaysRange (not matched)")
+        }
+
+        if (freeDaysExpiredMethod != null && freeHelperType != null && freeDaysExpiredMethod.definingClass == freeHelperType) {
+            println("[MacroDroidProPatch] HOOK  FreeDaysExpired -> ${freeDaysExpiredMethod.definingClass}->${freeDaysExpiredMethod.name}")
+            freeDaysExpiredMethod.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return v0
+                """.trimIndent(),
+            )
+        } else {
+            println(
+                "[MacroDroidProPatch] SKIP  FreeDaysExpired " +
+                    "(matched=${freeDaysExpiredMethod?.definingClass ?: "NONE"}, expected=$freeHelperType)",
+            )
         }
 
         if (homeResumeMethod != null) {

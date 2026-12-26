@@ -44,3 +44,20 @@ object HomeScreenOnResumeFingerprint : Fingerprint(
     returnType = "V",
     parameters = emptyList(),
 )
+
+internal object LimitFreeUseFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = emptyList(),
+    strings = listOf("limited_free_use", "limitFreeUseEnabled"),
+)
+
+internal object FreeDaysRangeFingerprint : Fingerprint(
+    returnType = "Z",
+    strings = listOf("lwats"),
+)
+
+internal object FreeDaysExpiredFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = emptyList(),
+    filters = listOf(opcode(Opcode.INVOKE_VIRTUAL)),
+)
