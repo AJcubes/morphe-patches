@@ -1,3 +1,9 @@
+## [1.45.0](https://github.com/AJcubes/morphe-patches/compare/v1.44.0...v1.45.0) (2026-12-26)
+
+### ✨ New Features
+
+* make MacroDroid resilient to upgrades (re-fix hopefully) ([cbac20f](https://github.com/AJcubes/morphe-patches/commit/cbac20f2b54f36d1a3622a64f26cd694b5e3f3b4))
+
 ## [1.44.0](https://github.com/AJcubes/morphe-patches/compare/v1.43.0...v1.44.0) (2026-12-26)
 
 ### ✨ New Features
