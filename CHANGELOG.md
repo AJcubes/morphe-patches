@@ -1,3 +1,9 @@
+## [1.38.0](https://github.com/AJcubes/morphe-patches/compare/v1.37.0...v1.38.0) (2026-12-26)
+
+### ✨ New Features
+
+* update MacroDroid Patch to work on 6.4.2 ([20cdf82](https://github.com/AJcubes/morphe-patches/commit/20cdf82d44aed386685adddda1cb43eee3583a19))
+
 ## [1.37.0](https://github.com/AJcubes/morphe-patches/compare/v1.36.0...v1.37.0) (2026-12-25)
 
 ### ✨ New Features
