@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.41.0",
+  "version": "1.42.0",
   "patches": [
     {
       "name": "Cricbuzz Disable Ads",
@@ -92,33 +92,6 @@
           "values": null
         }
       ]
-    },
-    {
-      "name": "MacroDroid Pro",
-      "description": "Enables Pro status, suppresses free-days expiry warnings, and self-heals svw loops on upgrade.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.arlosoft.macrodroid",
-          "name": "MacroDroid",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#2196F3",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.4.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "MicroG integration",
@@ -296,6 +269,33 @@
           "targets": [
             {
               "version": "6.6 build 026",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks Pro for MacroDroid - Device Automation",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.arlosoft.macrodroid",
+          "name": "MacroDroid",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.4.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
