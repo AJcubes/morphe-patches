@@ -7,11 +7,7 @@ import app.aj.cubes.patches.shared.signature.spoofSignatureVerificationPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 
-private fun <T> resolveLogged(label: String, block: () -> T): T? =
-    runCatching(block)
-        .onSuccess { println("[MacroDroidProPatch] FOUND $label -> $it") }
-        .onFailure { println("[MacroDroidProPatch] MISS  $label (${it.javaClass.simpleName}: ${it.message})") }
-        .getOrNull()
+private fun <T> resolveQuiet(block: () -> T): T? = runCatching(block).getOrNull()
 
 @Suppress("unused")
 val macroDroidProPatch = bytecodePatch(
@@ -27,28 +23,20 @@ val macroDroidProPatch = bytecodePatch(
     )
 
     execute {
-        val addDaysGetter = resolveLogged("AddDaysActivity.t1") { AddDaysHelperGetterFingerprint.method }
-        val dashboardGetter = resolveLogged("HomeDashboardFragment.p") { DashboardPremiumGetterFingerprint.method }
-        val resolverMethod = resolveLogged("ProStatusResolver") { ProStatusResolverFingerprint.method }
-        val tamperMethod = resolveLogged("TamperCheck") { TamperCheckFingerprint.method }
-        val homeResumeMethod = resolveLogged("NewHomeScreenActivity.onResume") { HomeScreenOnResumeFingerprint.method }
-        val limitFreeUseMethod = resolveLogged("LimitFreeUse") { LimitFreeUseFingerprint.method }
-        val freeDaysRangeMethod = resolveLogged("FreeDaysRange") { FreeDaysRangeFingerprint.method }
-        val freeDaysExpiredMethod = resolveLogged("FreeDaysExpired") { FreeDaysExpiredFingerprint.method }
+        val addDaysGetter = resolveQuiet { AddDaysHelperGetterFingerprint.method }
+        if (addDaysGetter == null) println("[MacroDroidProPatch] FAIL AddDaysActivity.t1")
+
+        val dashboardGetter = resolveQuiet { DashboardPremiumGetterFingerprint.method }
+        if (dashboardGetter == null) println("[MacroDroidProPatch] FAIL HomeDashboardFragment.p")
 
         val freeHelperType = addDaysGetter?.returnType
-        println(
-            "[MacroDroidProPatch] Anchor types: freeHelper=${freeHelperType ?: "NONE"}, " +
-                "premiumHandler=${dashboardGetter?.returnType ?: "NONE"}, " +
-                "resolverOwner=${resolverMethod?.definingClass ?: "NONE"}->${resolverMethod?.name}:${resolverMethod?.returnType ?: "NONE"}",
-        )
 
+        val resolverMethod = resolveQuiet { ProStatusResolverFingerprint.method }
         if (resolverMethod != null) {
             val rawReturn = resolverMethod.returnType
             if (rawReturn.startsWith("L") && rawReturn.endsWith(";")) {
                 val baseType = rawReturn.dropLast(1)
                 val proStateField = "$baseType\$c;->a:$baseType\$c;"
-                println("[MacroDroidProPatch] HOOK  ProStatusResolver using $proStateField")
                 resolverMethod.addInstructions(
                     0,
                     """
@@ -57,14 +45,14 @@ val macroDroidProPatch = bytecodePatch(
                     """.trimIndent(),
                 )
             } else {
-                println("[MacroDroidProPatch] SKIP  ProStatusResolver (unexpected returnType=$rawReturn)")
+                println("[MacroDroidProPatch] FAIL ProStatusResolver returnType=$rawReturn")
             }
         } else {
-            println("[MacroDroidProPatch] SKIP  ProStatusResolver (not matched)")
+            println("[MacroDroidProPatch] FAIL ProStatusResolver")
         }
 
+        val tamperMethod = resolveQuiet { TamperCheckFingerprint.method }
         if (tamperMethod != null) {
-            println("[MacroDroidProPatch] HOOK  TamperCheck -> ${tamperMethod.definingClass}->${tamperMethod.name}")
             tamperMethod.addInstructions(
                 0,
                 """
@@ -73,11 +61,11 @@ val macroDroidProPatch = bytecodePatch(
                 """.trimIndent(),
             )
         } else {
-            println("[MacroDroidProPatch] SKIP  TamperCheck (not matched)")
+            println("[MacroDroidProPatch] FAIL TamperCheck")
         }
 
+        val limitFreeUseMethod = resolveQuiet { LimitFreeUseFingerprint.method }
         if (limitFreeUseMethod != null) {
-            println("[MacroDroidProPatch] HOOK  LimitFreeUse -> ${limitFreeUseMethod.definingClass}->${limitFreeUseMethod.name}")
             limitFreeUseMethod.addInstructions(
                 0,
                 """
@@ -86,11 +74,15 @@ val macroDroidProPatch = bytecodePatch(
                 """.trimIndent(),
             )
         } else {
-            println("[MacroDroidProPatch] SKIP  LimitFreeUse (not matched)")
+            println("[MacroDroidProPatch] FAIL LimitFreeUse")
         }
 
+        // Loud diagnostic logging for FreeDaysRange until disambiguated from j()
+        val freeDaysRangeResult = runCatching { FreeDaysRangeFingerprint.method }
+        val freeDaysRangeMethod = freeDaysRangeResult.getOrNull()
         if (freeDaysRangeMethod != null) {
-            println("[MacroDroidProPatch] HOOK  FreeDaysRange -> ${freeDaysRangeMethod.definingClass}->${freeDaysRangeMethod.name}")
+            val params = freeDaysRangeMethod.parameterTypes.joinToString(",")
+            println("[MacroDroidProPatch] DIAG FreeDaysRange -> ${freeDaysRangeMethod.definingClass}->${freeDaysRangeMethod.name}($params)")
             freeDaysRangeMethod.addInstructions(
                 0,
                 """
@@ -99,27 +91,20 @@ val macroDroidProPatch = bytecodePatch(
                 """.trimIndent(),
             )
         } else {
-            println("[MacroDroidProPatch] SKIP  FreeDaysRange (not matched)")
+            println("[MacroDroidProPatch] DIAG FreeDaysRange MISS (${freeDaysRangeResult.exceptionOrNull()?.message})")
         }
 
-        if (freeDaysExpiredMethod != null && freeHelperType != null && freeDaysExpiredMethod.definingClass == freeHelperType) {
-            println("[MacroDroidProPatch] HOOK  FreeDaysExpired -> ${freeDaysExpiredMethod.definingClass}->${freeDaysExpiredMethod.name}")
-            freeDaysExpiredMethod.addInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """.trimIndent(),
-            )
-        } else {
-            println(
-                "[MacroDroidProPatch] SKIP  FreeDaysExpired " +
-                    "(matched=${freeDaysExpiredMethod?.definingClass ?: "NONE"}, expected=$freeHelperType)",
-            )
-        }
+        // Loud diagnostic logging for FreeDaysExpired until anchored cleanly
+        val freeDaysExpiredResult = runCatching { FreeDaysExpiredFingerprint.method }
+        val freeDaysExpiredMethod = freeDaysExpiredResult.getOrNull()
+        println(
+            "[MacroDroidProPatch] DIAG FreeDaysExpired -> " +
+                "${freeDaysExpiredMethod?.definingClass ?: "MISS"}->${freeDaysExpiredMethod?.name ?: "-"} " +
+                "(expectedHelper=${freeHelperType ?: "NONE"})",
+        )
 
+        val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
         if (homeResumeMethod != null) {
-            println("[MacroDroidProPatch] HOOK  NewHomeScreenActivity.onResume (clear svw)")
             homeResumeMethod.addInstructions(
                 0,
                 """
@@ -134,7 +119,7 @@ val macroDroidProPatch = bytecodePatch(
                 """.trimIndent(),
             )
         } else {
-            println("[MacroDroidProPatch] SKIP  NewHomeScreenActivity.onResume (not matched)")
+            println("[MacroDroidProPatch] FAIL NewHomeScreenActivity.onResume")
         }
     }
 }

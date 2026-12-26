@@ -18,7 +18,6 @@ object DashboardPremiumGetterFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
-// No hardcoded returnType = "Ljtd;" — derive the state type from the matched method.
 object ProStatusResolverFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
@@ -51,13 +50,15 @@ internal object LimitFreeUseFingerprint : Fingerprint(
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
 )
 
+// Still needs a non-hardcoded discriminator from j(); logs loudly until verified.
 internal object FreeDaysRangeFingerprint : Fingerprint(
     returnType = "Z",
     strings = listOf("lwats"),
 )
 
+// Global INVOKE_VIRTUAL was too broad; keep it out of hooks until anchored to a real call/string.
 internal object FreeDaysExpiredFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
-    filters = listOf(opcode(Opcode.INVOKE_VIRTUAL)),
+    strings = listOf("macrodroid_free_days_expired"),
 )
