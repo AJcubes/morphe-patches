@@ -45,7 +45,6 @@ internal object TamperFlagFingerprint : Fingerprint(
             definingClass = "Lcom/arlosoft/macrodroid/settings/c;",
             name = "v0",
         ),
-        opcode(Opcode.CONST_16),
     ),
 )
 
