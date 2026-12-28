@@ -37,6 +37,18 @@ object TamperCheckFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+internal object TamperFlagFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("Landroid/content/Context;"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/arlosoft/macrodroid/settings/c;",
+            name = "v0",
+        ),
+        opcode(Opcode.CONST_16),
+    ),
+)
+
 object HomeScreenOnResumeFingerprint : Fingerprint(
     definingClass = "Lcom/arlosoft/macrodroid/homescreen/NewHomeScreenActivity;",
     name = "onResume",
