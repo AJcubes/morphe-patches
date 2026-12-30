@@ -1,3 +1,9 @@
+## [2.2.0](https://github.com/AJcubes/morphe-patches/compare/v2.1.1...v2.2.0) (2026-12-30)
+
+### ✨ New Features
+
+* bump up Macrodroid version to 6.4.4 ([eb9bc27](https://github.com/AJcubes/morphe-patches/commit/eb9bc2751c7db81f1706bc2d3a106d65202bb647))
+
 ## [2.1.1](https://github.com/AJcubes/morphe-patches/compare/v2.1.0...v2.1.1) (2026-12-30)
 
 ### 🐛 Bug Fixes

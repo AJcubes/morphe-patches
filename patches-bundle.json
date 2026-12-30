@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T05:59:20",
-  "description": "## [2.1.1](https://github.com/AJcubes/morphe-patches/compare/v2.1.0...v2.1.1) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* TamperFlag fingerprint hardening ([8076b3f](https://github.com/AJcubes/morphe-patches/commit/8076b3f5238dd24fa1563f1ac77498ba9d35ae68))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.1.1/patches-2.1.1.mpp",
+  "created_at": "2026-12-30T22:21:51",
+  "description": "## [2.2.0](https://github.com/AJcubes/morphe-patches/compare/v2.1.1...v2.2.0) (2026-12-30)\n\n### ✨ New Features\n\n* bump up Macrodroid version to 6.4.4 ([eb9bc27](https://github.com/AJcubes/morphe-patches/commit/eb9bc2751c7db81f1706bc2d3a106d65202bb647))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.2.0/patches-2.2.0.mpp",
   "signature_download_url": "",
-  "version": "2.1.1"
+  "version": "2.2.0"
 }
