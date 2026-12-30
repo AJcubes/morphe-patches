@@ -30,11 +30,16 @@ object ProStatusResolverFingerprint : Fingerprint(
     ),
 )
 
-object TamperCheckFingerprint : Fingerprint(
-    definingClass = "Lna9;",
-    name = "c",
+internal object TamperCheckFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
     parameters = emptyList(),
+    filters = listOf(
+        methodCall(
+            definingClass = "Ljava/lang/Class;",
+            name = "getSuperclass",
+        ),
+    ),
 )
 
 internal object TamperFlagFingerprint : Fingerprint(
