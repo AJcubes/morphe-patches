@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T04:06:59",
-  "description": "## [2.2.1](https://github.com/AJcubes/morphe-patches/compare/v2.2.0...v2.2.1) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* ProStatusResolverFingerprint to work on new 6.4.4 ([5b566c5](https://github.com/AJcubes/morphe-patches/commit/5b566c5506e2774489618e404fe5e4dc0af563a2))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.2.1/patches-2.2.1.mpp",
+  "created_at": "2026-12-31T04:14:04",
+  "description": "## [2.2.2](https://github.com/AJcubes/morphe-patches/compare/v2.2.1...v2.2.2) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* ProStatusResolverFingerprint to match properly ([e919a9a](https://github.com/AJcubes/morphe-patches/commit/e919a9a47018ac05fb393bb24c110911c763b79e))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.2.2/patches-2.2.2.mpp",
   "signature_download_url": "",
-  "version": "2.2.1"
+  "version": "2.2.2"
 }
