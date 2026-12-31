@@ -23,12 +23,6 @@ val macroDroidProPatch = bytecodePatch(
     )
 
     execute {
-        val addDaysGetter = resolveQuiet { AddDaysHelperGetterFingerprint.method }
-        if (addDaysGetter == null) println("[MacroDroidProPatch] FAIL AddDaysActivity.t1")
-
-        val dashboardGetter = resolveQuiet { DashboardPremiumGetterFingerprint.method }
-        if (dashboardGetter == null) println("[MacroDroidProPatch] FAIL HomeDashboardFragment.p")
-
         val resolverMethod = resolveQuiet { ProStatusResolverFingerprint.method }
         if (resolverMethod != null) {
             val rawReturn = resolverMethod.returnType

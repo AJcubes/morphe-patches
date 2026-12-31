@@ -6,18 +6,6 @@ import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-object AddDaysHelperGetterFingerprint : Fingerprint(
-    definingClass = "Lcom/arlosoft/macrodroid/freeversion/AddDaysActivity;",
-    name = "t1",
-    parameters = emptyList(),
-)
-
-object DashboardPremiumGetterFingerprint : Fingerprint(
-    definingClass = "Lcom/arlosoft/macrodroid/homescreen/dashboard/HomeDashboardFragment;",
-    name = "p",
-    parameters = emptyList(),
-)
-
 object ProStatusResolverFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
@@ -25,6 +13,10 @@ object ProStatusResolverFingerprint : Fingerprint(
         methodCall(
             definingClass = "Landroid/preference/PreferenceManager;",
             name = "getDefaultSharedPreferences",
+        ),
+        methodCall(
+            definingClass = "Landroid/content/SharedPreferences;",
+            name = "getInt",
         ),
         opcode(Opcode.SGET_OBJECT),
     ),
