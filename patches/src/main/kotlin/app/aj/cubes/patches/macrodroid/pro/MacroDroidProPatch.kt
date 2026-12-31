@@ -32,9 +32,18 @@ val macroDroidProPatch = bytecodePatch(
         val resolverMethod = resolveQuiet { ProStatusResolverFingerprint.method }
         if (resolverMethod != null) {
             val rawReturn = resolverMethod.returnType
-            if (rawReturn.startsWith("L") && rawReturn.endsWith(";")) {
+            val isFrameworkType = rawReturn.startsWith("Ljava/") ||
+                rawReturn.startsWith("Landroid/") ||
+                rawReturn.startsWith("Lkotlin/") ||
+                rawReturn.startsWith("Lkotlinx/") ||
+                rawReturn.startsWith("Lj$/")
+            if (rawReturn.startsWith("L") && rawReturn.endsWith(";") && !isFrameworkType) {
                 val baseType = rawReturn.dropLast(1)
                 val proStateField = "$baseType\$c;->a:$baseType\$c;"
+                println(
+                    "[MacroDroidProPatch] ProStatusResolver -> " +
+                        "${resolverMethod.definingClass}.${resolverMethod.name} (field=$proStateField)",
+                )
                 resolverMethod.addInstructions(
                     0,
                     """

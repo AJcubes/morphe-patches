@@ -23,8 +23,8 @@ object ProStatusResolverFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(
         methodCall(
-            definingClass = "Lcom/arlosoft/macrodroid/settings/c;",
-            name = "v0",
+            definingClass = "Landroid/preference/PreferenceManager;",
+            name = "getDefaultSharedPreferences",
         ),
         opcode(Opcode.SGET_OBJECT),
     ),
