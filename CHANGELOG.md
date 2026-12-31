@@ -1,3 +1,9 @@
+## [2.2.6](https://github.com/AJcubes/morphe-patches/compare/v2.2.5...v2.2.6) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* MacroLimitToastFingerprint fingerprint (MacroDroid) ([2ab9d32](https://github.com/AJcubes/morphe-patches/commit/2ab9d327ee86e1cd59b20138fb27dc5a0c36a6ea))
+
 ## [2.2.5](https://github.com/AJcubes/morphe-patches/compare/v2.2.4...v2.2.5) (2026-12-31)
 
 ### 🐛 Bug Fixes
