@@ -180,11 +180,18 @@ val macroDroidProPatch = bytecodePatch(
 
         val macroLimitGetterMethod = resolveMacroLimitGetterMethod()
         if (macroLimitGetterMethod != null) {
-            println(
-                "[MacroDroidProPatch] MATCH MacroLimitGetter: " +
-                    "${macroLimitGetterMethod.definingClass}.${macroLimitGetterMethod.name}" +
-                    "${macroLimitGetterMethod.parameterTypes}:${macroLimitGetterMethod.returnType}",
-            )
+            val isStatic = AccessFlags.STATIC.isSet(macroLimitGetterMethod.accessFlags)
+            if (
+                macroLimitGetterMethod.returnType != "I" ||
+                macroLimitGetterMethod.parameterTypes != listOf("Landroid/content/Context;") ||
+                !isStatic
+            ) {
+                println(
+                    "[MacroDroidProPatch] WARN MacroLimitGetter unexpected match: " +
+                        "${macroLimitGetterMethod.definingClass}.${macroLimitGetterMethod.name}" +
+                        "${macroLimitGetterMethod.parameterTypes}:${macroLimitGetterMethod.returnType} flags=0x${macroLimitGetterMethod.accessFlags.toString(16)}",
+                )
+            }
             macroLimitGetterMethod.addInstructions(
                 0,
                 """
@@ -198,11 +205,12 @@ val macroDroidProPatch = bytecodePatch(
 
         val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
         if (homeResumeMethod != null) {
-            if (homeResumeMethod.returnType != "V" || homeResumeMethod.parameterTypes.isNotEmpty()) {
+            val isStatic = AccessFlags.STATIC.isSet(homeResumeMethod.accessFlags)
+            if (homeResumeMethod.returnType != "V" || homeResumeMethod.parameterTypes.isNotEmpty() || isStatic) {
                 println(
                     "[MacroDroidProPatch] WARN HomeScreenOnResume unexpected match: " +
                         "${homeResumeMethod.definingClass}.${homeResumeMethod.name}" +
-                        "${homeResumeMethod.parameterTypes}:${homeResumeMethod.returnType}",
+                        "${homeResumeMethod.parameterTypes}:${homeResumeMethod.returnType} flags=0x${homeResumeMethod.accessFlags.toString(16)}",
                 )
             }
             homeResumeMethod.addInstructions(
