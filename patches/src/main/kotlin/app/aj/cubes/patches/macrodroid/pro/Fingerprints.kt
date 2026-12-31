@@ -1,7 +1,6 @@
 package app.aj.cubes.patches.macrodroid.pro
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
 
 object HomeScreenOnResumeFingerprint : Fingerprint(
@@ -17,17 +16,9 @@ internal object LimitFreeUseFingerprint : Fingerprint(
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
 )
 
-internal object MacroLimitToastFingerprint : Fingerprint(
+internal object MacroLimitGetterFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "V",
-    filters = listOf(
-        methodCall(
-            definingClass = "Landroid/widget/Toast;",
-            name = "setGravity",
-        ),
-        methodCall(
-            definingClass = "Landroid/widget/Toast;",
-            name = "show",
-        ),
-    ),
+    returnType = "I",
+    parameters = listOf("Landroid/content/Context;"),
+    strings = listOf("preferences:last_event_code"),
 )

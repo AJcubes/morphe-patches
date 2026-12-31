@@ -92,6 +92,42 @@ private fun BytecodePatchContext.resolveProStatusMethod() = run {
     }
 }
 
+private fun BytecodePatchContext.resolveMacroLimitGetterMethod() = run {
+    val fingerprintMatch = resolveQuiet { MacroLimitGetterFingerprint.method }
+    if (fingerprintMatch != null) {
+        return@run mutableClassDefByOrNull(fingerprintMatch.definingClass)?.methods?.firstOrNull {
+            it.name == fingerprintMatch.name &&
+                it.returnType == fingerprintMatch.returnType &&
+                it.parameterTypes == fingerprintMatch.parameterTypes
+        }
+    }
+
+    val matches = resolveQuiet {
+        classDefByStrings("preferences:last_event_code", StringComparisonType.EQUALS)
+    }.orEmpty()
+
+    val target = matches.asSequence()
+        .distinctBy { it.type }
+        .flatMap { cls ->
+            cls.methods.asSequence()
+                .filter { method ->
+                    AccessFlags.STATIC.isSet(method.accessFlags) &&
+                        method.returnType == "I" &&
+                        method.parameterTypes == listOf("Landroid/content/Context;")
+                }
+                .map { cls to it }
+        }
+        .firstOrNull()
+        ?: return@run null
+
+    val (cls, method) = target
+    mutableClassDefByOrNull(cls.type)?.methods?.firstOrNull {
+        it.name == method.name &&
+            it.returnType == method.returnType &&
+            it.parameterTypes == method.parameterTypes
+    }
+}
+
 @Suppress("unused")
 val macroDroidProPatch = bytecodePatch(
     name = "Unlock Pro",
@@ -142,33 +178,22 @@ val macroDroidProPatch = bytecodePatch(
             println("[MacroDroidProPatch] FAIL LimitFreeUse")
         }
 
-        val macroLimitToastMethod = resolveQuiet { MacroLimitToastFingerprint.method }
-        if (macroLimitToastMethod != null) {
-            val params = macroLimitToastMethod.parameterTypes
-            val isStatic = AccessFlags.STATIC.isSet(macroLimitToastMethod.accessFlags)
-            val valid = isStatic &&
-                macroLimitToastMethod.returnType == "V" &&
-                params.size == 2 &&
-                params[0] == "Landroid/app/Activity;"
-
+        val macroLimitGetterMethod = resolveMacroLimitGetterMethod()
+        if (macroLimitGetterMethod != null) {
             println(
-                "[MacroDroidProPatch] MATCH MacroLimitToast: " +
-                    "${macroLimitToastMethod.definingClass}.${macroLimitToastMethod.name}" +
-                    "$params:${macroLimitToastMethod.returnType} flags=0x${macroLimitToastMethod.accessFlags.toString(16)} valid=$valid",
+                "[MacroDroidProPatch] MATCH MacroLimitGetter: " +
+                    "${macroLimitGetterMethod.definingClass}.${macroLimitGetterMethod.name}" +
+                    "${macroLimitGetterMethod.parameterTypes}:${macroLimitGetterMethod.returnType}",
             )
-
-            if (valid) {
-                macroLimitToastMethod.addInstructions(
-                    0,
-                    """
-                        return-void
-                    """.trimIndent(),
-                )
-            } else {
-                println("[MacroDroidProPatch] SKIP MacroLimitToast injection due to signature mismatch")
-            }
+            macroLimitGetterMethod.addInstructions(
+                0,
+                """
+                    const v0, 0x7fffffff
+                    return v0
+                """.trimIndent(),
+            )
         } else {
-            println("[MacroDroidProPatch] FAIL MacroLimitToast")
+            println("[MacroDroidProPatch] FAIL MacroLimitGetter")
         }
 
         val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
