@@ -146,19 +146,27 @@ val macroDroidProPatch = bytecodePatch(
         if (macroLimitToastMethod != null) {
             val params = macroLimitToastMethod.parameterTypes
             val isStatic = AccessFlags.STATIC.isSet(macroLimitToastMethod.accessFlags)
-            if (params.size != 2 || params[0] != "Landroid/app/Activity;" || !isStatic) {
-                println(
-                    "[MacroDroidProPatch] WARN MacroLimitToast unexpected match: " +
-                        "${macroLimitToastMethod.definingClass}.${macroLimitToastMethod.name}" +
-                        "$params:${macroLimitToastMethod.returnType} flags=0x${macroLimitToastMethod.accessFlags.toString(16)}",
+            val valid = isStatic &&
+                macroLimitToastMethod.returnType == "V" &&
+                params.size == 2 &&
+                params[0] == "Landroid/app/Activity;"
+
+            println(
+                "[MacroDroidProPatch] MATCH MacroLimitToast: " +
+                    "${macroLimitToastMethod.definingClass}.${macroLimitToastMethod.name}" +
+                    "$params:${macroLimitToastMethod.returnType} flags=0x${macroLimitToastMethod.accessFlags.toString(16)} valid=$valid",
+            )
+
+            if (valid) {
+                macroLimitToastMethod.addInstructions(
+                    0,
+                    """
+                        return-void
+                    """.trimIndent(),
                 )
+            } else {
+                println("[MacroDroidProPatch] SKIP MacroLimitToast injection due to signature mismatch")
             }
-//             macroLimitToastMethod.addInstructions(
-//                 0,
-//                 """
-//                     return-void
-//                 """.trimIndent(),
-//             )
         } else {
             println("[MacroDroidProPatch] FAIL MacroLimitToast")
         }
