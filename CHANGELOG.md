@@ -1,3 +1,9 @@
+## [2.2.8](https://github.com/AJcubes/morphe-patches/compare/v2.2.7...v2.2.8) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* A/B test - part B (MacroDroid) ([ff1c325](https://github.com/AJcubes/morphe-patches/commit/ff1c3257730e215807b4bf354fbd0bf6f3744007))
+
 ## [2.2.7](https://github.com/AJcubes/morphe-patches/compare/v2.2.6...v2.2.7) (2026-12-31)
 
 ### 🐛 Bug Fixes
