@@ -28,3 +28,9 @@ internal object LimitFreeUseFingerprint : Fingerprint(
     parameters = emptyList(),
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
 )
+
+internal object MacroLimitToastFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    strings = listOf("ic_error_outline_white_24dp"),
+)

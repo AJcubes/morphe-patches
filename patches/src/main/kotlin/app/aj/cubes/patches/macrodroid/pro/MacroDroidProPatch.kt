@@ -163,6 +163,27 @@ val macroDroidProPatch = bytecodePatch(
             println("[MacroDroidProPatch] FAIL LimitFreeUse")
         }
 
+        val macroLimitToastMethod = resolveQuiet { MacroLimitToastFingerprint.method }
+        if (macroLimitToastMethod != null) {
+            val params = macroLimitToastMethod.parameterTypes
+            val isStatic = AccessFlags.STATIC.isSet(macroLimitToastMethod.accessFlags)
+            if (params.size != 2 || params[0] != "Landroid/app/Activity;" || !isStatic) {
+                println(
+                    "[MacroDroidProPatch] WARN MacroLimitToast unexpected match: " +
+                        "${macroLimitToastMethod.definingClass}.${macroLimitToastMethod.name}" +
+                        "$params:${macroLimitToastMethod.returnType} flags=0x${macroLimitToastMethod.accessFlags.toString(16)}",
+                )
+            }
+            macroLimitToastMethod.addInstructions(
+                0,
+                """
+                    return-void
+                """.trimIndent(),
+            )
+        } else {
+            println("[MacroDroidProPatch] FAIL MacroLimitToast")
+        }
+
         val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
         if (homeResumeMethod != null) {
             if (homeResumeMethod.returnType != "V" || homeResumeMethod.parameterTypes.isNotEmpty()) {
