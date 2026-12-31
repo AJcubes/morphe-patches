@@ -15,7 +15,7 @@ Click the button below, or manually add this repo url to Morphe Manager: httpURL
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v2.2.11](https://github.com/AJcubes/morphe-patches/releases/tag/v2.2.11)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
+> **[v2.2.12](https://github.com/AJcubes/morphe-patches/releases/tag/v2.2.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
 <details open>
 <summary>📦 Cricbuzz&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -48,7 +48,7 @@ Click the button below, or manually add this repo url to Morphe Manager: httpURL
 </details>
 
 <details open>
-<summary>📦 Beaky News&nbsp;&nbsp;•&nbsp;&nbsp;1 patch&nbsp;&nbsp;•&nbsp;&nbsp;<b>⚠️ Archived ⚠️</b></summary>
+<summary>📦 Beaky News&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
 **Package name:** `net.smartlauncher.beakynews`

@@ -1,3 +1,9 @@
+## [2.2.12](https://github.com/AJcubes/morphe-patches/compare/v2.2.11...v2.2.12) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* LimitFreeUseFingerprint WARN log (MacroDroid) ([6a66dc4](https://github.com/AJcubes/morphe-patches/commit/6a66dc4787f925689b129d9b3a8cc227fee1c3b0))
+
 ## [2.2.11](https://github.com/AJcubes/morphe-patches/compare/v2.2.10...v2.2.11) (2026-12-31)
 
 ### 🐛 Bug Fixes
