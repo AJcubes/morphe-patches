@@ -1,3 +1,9 @@
+## [2.2.3](https://github.com/AJcubes/morphe-patches/compare/v2.2.2...v2.2.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* ProStatusResolverFingerprint to match properly (again) ([b6e4618](https://github.com/AJcubes/morphe-patches/commit/b6e461867c983797b5ab7feaec03227f62dc27d1))
+
 ## [2.2.2](https://github.com/AJcubes/morphe-patches/compare/v2.2.1...v2.2.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
