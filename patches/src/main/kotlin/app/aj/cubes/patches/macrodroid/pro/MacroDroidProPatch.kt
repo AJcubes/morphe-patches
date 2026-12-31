@@ -121,31 +121,10 @@ val macroDroidProPatch = bytecodePatch(
             println("[MacroDroidProPatch] FAIL ProStatusResolver")
         }
 
-        val tamperMethod = resolveQuiet { TamperCheckFingerprint.method }
-        if (tamperMethod != null) {
-            val isStatic = AccessFlags.STATIC.isSet(tamperMethod.accessFlags)
-            if (tamperMethod.returnType != "Z" || tamperMethod.parameterTypes.isNotEmpty() || !isStatic) {
-                println(
-                    "[MacroDroidProPatch] WARN TamperCheck unexpected match: " +
-                        "${tamperMethod.definingClass}.${tamperMethod.name}" +
-                        "${tamperMethod.parameterTypes}:${tamperMethod.returnType} flags=0x${tamperMethod.accessFlags.toString(16)}",
-                )
-            }
-            tamperMethod.addInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """.trimIndent(),
-            )
-        } else {
-            println("[MacroDroidProPatch] FAIL TamperCheck")
-        }
-
         val limitFreeUseMethod = resolveQuiet { LimitFreeUseFingerprint.method }
         if (limitFreeUseMethod != null) {
             val isStatic = AccessFlags.STATIC.isSet(limitFreeUseMethod.accessFlags)
-            if (limitFreeUseMethod.returnType != "Z" || limitFreeUseMethod.parameterTypes.isNotEmpty() || isStatic) {
+            if (limitFreeUseMethod.returnType != "Z" || limitFreeUseMethod.parameterTypes.isNotEmpty() || !isStatic) {
                 println(
                     "[MacroDroidProPatch] WARN LimitFreeUse unexpected match: " +
                         "${limitFreeUseMethod.definingClass}.${limitFreeUseMethod.name}" +

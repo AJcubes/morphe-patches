@@ -4,18 +4,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
 
-internal object TamperCheckFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "Z",
-    parameters = emptyList(),
-    filters = listOf(
-        methodCall(
-            definingClass = "Ljava/lang/Class;",
-            name = "getSuperclass",
-        ),
-    ),
-)
-
 object HomeScreenOnResumeFingerprint : Fingerprint(
     definingClass = "Lcom/arlosoft/macrodroid/homescreen/NewHomeScreenActivity;",
     name = "onResume",
@@ -32,5 +20,14 @@ internal object LimitFreeUseFingerprint : Fingerprint(
 internal object MacroLimitToastFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "V",
-    strings = listOf("ic_error_outline_white_24dp"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/widget/Toast;",
+            name = "setGravity",
+        ),
+        methodCall(
+            definingClass = "Landroid/widget/Toast;",
+            name = "show",
+        ),
+    ),
 )
