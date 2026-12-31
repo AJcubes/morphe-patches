@@ -160,7 +160,7 @@ val macroDroidProPatch = bytecodePatch(
         val limitFreeUseMethod = resolveQuiet { LimitFreeUseFingerprint.method }
         if (limitFreeUseMethod != null) {
             val isStatic = AccessFlags.STATIC.isSet(limitFreeUseMethod.accessFlags)
-            if (limitFreeUseMethod.returnType != "Z" || limitFreeUseMethod.parameterTypes.isNotEmpty() || !isStatic) {
+            if (limitFreeUseMethod.returnType != "Z" || limitFreeUseMethod.parameterTypes.isNotEmpty() || isStatic) {
                 println(
                     "[MacroDroidProPatch] WARN LimitFreeUse unexpected match: " +
                         "${limitFreeUseMethod.definingClass}.${limitFreeUseMethod.name}" +

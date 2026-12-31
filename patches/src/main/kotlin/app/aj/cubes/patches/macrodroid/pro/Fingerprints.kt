@@ -11,6 +11,7 @@ object HomeScreenOnResumeFingerprint : Fingerprint(
 )
 
 internal object LimitFreeUseFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("limited_free_use", "limitFreeUseEnabled"),
