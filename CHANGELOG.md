@@ -1,3 +1,9 @@
+## [2.2.4](https://github.com/AJcubes/morphe-patches/compare/v2.2.3...v2.2.4) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* descriptive logs, hardening fingerprints, cleaning up ([e1feb36](https://github.com/AJcubes/morphe-patches/commit/e1feb36ed02ab3d44f1cf5ab621b6e0d043e6e37))
+
 ## [2.2.3](https://github.com/AJcubes/morphe-patches/compare/v2.2.2...v2.2.3) (2026-12-31)
 
 ### 🐛 Bug Fixes
