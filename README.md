@@ -1,16 +1,12 @@
-# 👋🧩 Morphe Patches template
-
-Template repository for Morphe Patches.
+# AJ-cubes' Morphe Patches
 
 ## ❓ About
 
-Patches for apps I like.
-
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+These are patches for utility apps that I use, or other apps that people may want.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/AJcubes/morphe-patches
+Click the button below, or manually add this repo url to Morphe Manager: httpURL/github.com/AJcubes/morphe-patches
 
 <a href="https://morphe.software/add-source?github=AJcubes/morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -52,7 +48,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 </details>
 
 <details open>
-<summary>📦 Beaky News&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 Beaky News&nbsp;&nbsp;•&nbsp;&nbsp;1 patch&nbsp;&nbsp;•&nbsp;&nbsp;<b>⚠️ Archived ⚠️</b></summary>
 <br>
 
 **Package name:** `net.smartlauncher.beakynews`
@@ -111,4 +107,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+AJ-cubes' Morphe Patches are licensed under the [GNU General Public License v3.0](LICENSE)
