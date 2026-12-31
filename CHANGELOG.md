@@ -1,3 +1,9 @@
+## [2.2.9](https://github.com/AJcubes/morphe-patches/compare/v2.2.8...v2.2.9) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* add macro diagnosis (MacroDroid) ([fc33184](https://github.com/AJcubes/morphe-patches/commit/fc3318433ab7d8c78b4b28a1198f931c7f2cadb1))
+
 ## [2.2.8](https://github.com/AJcubes/morphe-patches/compare/v2.2.7...v2.2.8) (2026-12-31)
 
 ### 🐛 Bug Fixes
