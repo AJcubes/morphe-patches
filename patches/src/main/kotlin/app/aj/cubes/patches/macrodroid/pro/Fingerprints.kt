@@ -2,25 +2,7 @@ package app.aj.cubes.patches.macrodroid.pro
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-
-object ProStatusResolverFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    parameters = emptyList(),
-    filters = listOf(
-        methodCall(
-            definingClass = "Landroid/preference/PreferenceManager;",
-            name = "getDefaultSharedPreferences",
-        ),
-        methodCall(
-            definingClass = "Landroid/content/SharedPreferences;",
-            name = "getInt",
-        ),
-        opcode(Opcode.SGET_OBJECT),
-    ),
-)
 
 internal object TamperCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
@@ -30,17 +12,6 @@ internal object TamperCheckFingerprint : Fingerprint(
         methodCall(
             definingClass = "Ljava/lang/Class;",
             name = "getSuperclass",
-        ),
-    ),
-)
-
-internal object TamperFlagFingerprint : Fingerprint(
-    returnType = "Z",
-    parameters = listOf("Landroid/content/Context;"),
-    filters = listOf(
-        methodCall(
-            definingClass = "Lcom/arlosoft/macrodroid/settings/c;",
-            name = "v0",
         ),
     ),
 )
