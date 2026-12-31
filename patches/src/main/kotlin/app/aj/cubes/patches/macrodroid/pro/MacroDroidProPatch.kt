@@ -130,15 +130,14 @@ val macroDroidProPatch = bytecodePatch(
                         "${limitFreeUseMethod.definingClass}.${limitFreeUseMethod.name}" +
                         "${limitFreeUseMethod.parameterTypes}:${limitFreeUseMethod.returnType} flags=0x${limitFreeUseMethod.accessFlags.toString(16)}",
                 )
-            } else {
-                limitFreeUseMethod.addInstructions(
-                    0,
-                    """
-                        const/4 v0, 0x1
-                        return v0
-                    """.trimIndent(),
-                )
             }
+            limitFreeUseMethod.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x1
+                    return v0
+                """.trimIndent(),
+            )
         } else {
             println("[MacroDroidProPatch] FAIL LimitFreeUse")
         }
@@ -154,12 +153,12 @@ val macroDroidProPatch = bytecodePatch(
                         "$params:${macroLimitToastMethod.returnType} flags=0x${macroLimitToastMethod.accessFlags.toString(16)}",
                 )
             }
-            macroLimitToastMethod.addInstructions(
-                0,
-                """
-                    return-void
-                """.trimIndent(),
-            )
+//             macroLimitToastMethod.addInstructions(
+//                 0,
+//                 """
+//                     return-void
+//                 """.trimIndent(),
+//             )
         } else {
             println("[MacroDroidProPatch] FAIL MacroLimitToast")
         }
