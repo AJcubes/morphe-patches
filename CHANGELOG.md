@@ -1,3 +1,9 @@
+## [2.2.10](https://github.com/AJcubes/morphe-patches/compare/v2.2.9...v2.2.10) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* change max macro upper limit (MacroDroid) ([061e2ac](https://github.com/AJcubes/morphe-patches/commit/061e2ac982c8aeb95dcec64a59c3033ca66f1ac9))
+
 ## [2.2.9](https://github.com/AJcubes/morphe-patches/compare/v2.2.8...v2.2.9) (2026-12-31)
 
 ### 🐛 Bug Fixes
