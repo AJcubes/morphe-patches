@@ -1,3 +1,9 @@
+## [2.2.5](https://github.com/AJcubes/morphe-patches/compare/v2.2.4...v2.2.5) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* add macro requiring pro (MacroDroid) ([633bc0b](https://github.com/AJcubes/morphe-patches/commit/633bc0be9dcb464428b66f57af060cd89e5be4c9))
+
 ## [2.2.4](https://github.com/AJcubes/morphe-patches/compare/v2.2.3...v2.2.4) (2026-12-31)
 
 ### 🐛 Bug Fixes
