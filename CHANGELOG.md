@@ -1,3 +1,9 @@
+## [2.2.1](https://github.com/AJcubes/morphe-patches/compare/v2.2.0...v2.2.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* ProStatusResolverFingerprint to work on new 6.4.4 ([5b566c5](https://github.com/AJcubes/morphe-patches/commit/5b566c5506e2774489618e404fe5e4dc0af563a2))
+
 ## [2.2.0](https://github.com/AJcubes/morphe-patches/compare/v2.1.1...v2.2.0) (2026-12-30)
 
 ### ✨ New Features
