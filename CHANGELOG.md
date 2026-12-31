@@ -1,3 +1,9 @@
+## [2.2.11](https://github.com/AJcubes/morphe-patches/compare/v2.2.10...v2.2.11) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* upgrade logs (MacroDroid) ([097b1ee](https://github.com/AJcubes/morphe-patches/commit/097b1ee4251a4d2cffab3539c0e61f9e313ee3a2))
+
 ## [2.2.10](https://github.com/AJcubes/morphe-patches/compare/v2.2.9...v2.2.10) (2026-12-31)
 
 ### 🐛 Bug Fixes

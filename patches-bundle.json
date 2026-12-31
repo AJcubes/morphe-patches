@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T08:43:19",
-  "description": "## [2.2.10](https://github.com/AJcubes/morphe-patches/compare/v2.2.9...v2.2.10) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* change max macro upper limit (MacroDroid) ([061e2ac](https://github.com/AJcubes/morphe-patches/commit/061e2ac982c8aeb95dcec64a59c3033ca66f1ac9))",
-  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.2.10/patches-2.2.10.mpp",
+  "created_at": "2026-12-31T09:06:39",
+  "description": "## [2.2.11](https://github.com/AJcubes/morphe-patches/compare/v2.2.10...v2.2.11) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* upgrade logs (MacroDroid) ([097b1ee](https://github.com/AJcubes/morphe-patches/commit/097b1ee4251a4d2cffab3539c0e61f9e313ee3a2))",
+  "download_url": "https://github.com/AJcubes/morphe-patches/releases/download/v2.2.11/patches-2.2.11.mpp",
   "signature_download_url": "",
-  "version": "2.2.10"
+  "version": "2.2.11"
 }
