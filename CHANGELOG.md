@@ -1,3 +1,9 @@
+## [2.3.0](https://github.com/AJcubes/morphe-patches/compare/v2.2.12...v2.3.0) (2027-01-01)
+
+### ✨ New Features
+
+* no ads (MacroDroid) ([e981802](https://github.com/AJcubes/morphe-patches/commit/e981802983e7ba6a5b22507a0501ac0bac014b18))
+
 ## [2.2.12](https://github.com/AJcubes/morphe-patches/compare/v2.2.11...v2.2.12) (2026-12-31)
 
 ### 🐛 Bug Fixes
