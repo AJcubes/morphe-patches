@@ -1,3 +1,9 @@
+## [2.3.1](https://github.com/AJcubes/morphe-patches/compare/v2.3.0...v2.3.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* split patches (MacroDroid) ([9181d5a](https://github.com/AJcubes/morphe-patches/commit/9181d5adf8dfea3e63955bb63921e6575791c160))
+
 ## [2.3.0](https://github.com/AJcubes/morphe-patches/compare/v2.2.12...v2.3.0) (2027-01-01)
 
 ### ✨ New Features

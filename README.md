@@ -15,7 +15,25 @@ Click the button below, or manually add this repo url to Morphe Manager: httpURL
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v2.3.0](https://github.com/AJcubes/morphe-patches/releases/tag/v2.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;10 patches total
+> **[v2.3.1](https://github.com/AJcubes/morphe-patches/releases/tag/v2.3.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
+<details open>
+<summary>📦 MacroDroid&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.arlosoft.macrodroid`
+
+**🎯 Supported versions:**
+
+| 6.4.4 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Block house ads](#block-house-ads) | Suppresses MacroDroid house adverts and fallback promo activities. Includes signature/installer spoofs and GmsCore compatibility for re-signed builds. |  |
+| [Unlock Pro](#unlock-pro) | Unlocks Pro for MacroDroid - Device Automation and clears initial welcome state. |  |
+
+</details>
+
 <details open>
 <summary>📦 Cricbuzz&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -61,23 +79,6 @@ Click the button below, or manually add this repo url to Morphe Manager: httpURL
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock Pro](#unlock-pro) | Unlocks Pro and Smart Launcher Pro status flags and closes the paywall activity (always up to date with latest version!) |  |
-
-</details>
-
-<details open>
-<summary>📦 MacroDroid&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.arlosoft.macrodroid`
-
-**🎯 Supported versions:**
-
-| 6.4.4 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Unlock Pro](#unlock-pro) | Unlocks Pro for MacroDroid - Device Automation |  |
 
 </details>
 
