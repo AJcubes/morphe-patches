@@ -128,21 +128,10 @@ private fun BytecodePatchContext.resolveMacroLimitGetterMethod() = run {
     }
 }
 
-private fun BytecodePatchContext.resolveMutableMethod(
-    definingClass: String,
-    name: String,
-    returnType: String,
-    parameterTypes: List<CharSequence>,
-) = mutableClassDefByOrNull(definingClass)?.methods?.firstOrNull {
-    it.name == name &&
-        it.returnType == returnType &&
-        it.parameterTypes == parameterTypes
-}
-
 @Suppress("unused")
 val macroDroidProPatch = bytecodePatch(
     name = "Unlock Pro",
-    description = "Unlocks Pro for MacroDroid - Device Automation",
+    description = "Unlocks Pro for MacroDroid - Device Automation and clears initial welcome state.",
 ) {
     compatibleWith(MACRODROID_COMPATIBILITY)
 
@@ -212,64 +201,6 @@ val macroDroidProPatch = bytecodePatch(
             )
         } else {
             println("[MacroDroidProPatch] FAIL MacroLimitGetter")
-        }
-
-        val advertGateMatch = resolveQuiet { AdvertGateFingerprint.method }
-        val advertGateMethod = advertGateMatch?.let {
-            resolveMutableMethod(it.definingClass, it.name, it.returnType, it.parameterTypes)
-        }
-        if (advertGateMethod != null) {
-            if (advertGateMethod.returnType != "Z" || advertGateMethod.parameterTypes.isNotEmpty()) {
-                println(
-                    "[MacroDroidProPatch] WARN AdvertGate unexpected match: " +
-                        "${advertGateMethod.definingClass}.${advertGateMethod.name}" +
-                        "${advertGateMethod.parameterTypes}:${advertGateMethod.returnType}",
-                )
-            }
-            advertGateMethod.addInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """.trimIndent(),
-            )
-        } else {
-            println("[MacroDroidProPatch] FAIL AdvertGate")
-        }
-
-        val advertLauncherMatch = resolveQuiet { AdvertFallbackLauncherFingerprint.method }
-        val advertLauncherMethod = advertLauncherMatch?.let {
-            resolveMutableMethod(it.definingClass, it.name, it.returnType, it.parameterTypes)
-        }
-        if (advertLauncherMethod != null) {
-            if (advertLauncherMethod.returnType != "V" || advertLauncherMethod.parameterTypes != listOf("Z")) {
-                println(
-                    "[MacroDroidProPatch] WARN AdvertLauncher unexpected match: " +
-                        "${advertLauncherMethod.definingClass}.${advertLauncherMethod.name}" +
-                        "${advertLauncherMethod.parameterTypes}:${advertLauncherMethod.returnType}",
-                )
-            }
-            advertLauncherMethod.addInstructions(0, "return-void")
-        } else {
-            println("[MacroDroidProPatch] FAIL AdvertLauncher")
-        }
-
-        val advertCompanionMatch = resolveQuiet { AdvertCompanionEntryFingerprint.method }
-        val advertCompanionMethod = advertCompanionMatch?.let {
-            resolveMutableMethod(it.definingClass, it.name, it.returnType, it.parameterTypes)
-        }
-        if (advertCompanionMethod != null) {
-            val isStatic = AccessFlags.STATIC.isSet(advertCompanionMethod.accessFlags)
-            if (advertCompanionMethod.returnType != "V" || !isStatic) {
-                println(
-                    "[MacroDroidProPatch] WARN AdvertCompanionEntry unexpected match: " +
-                        "${advertCompanionMethod.definingClass}.${advertCompanionMethod.name}" +
-                        "${advertCompanionMethod.parameterTypes}:${advertCompanionMethod.returnType} flags=0x${advertCompanionMethod.accessFlags.toString(16)}",
-                )
-            }
-            advertCompanionMethod.addInstructions(0, "return-void")
-        } else {
-            println("[MacroDroidProPatch] FAIL AdvertCompanionEntry")
         }
 
         val homeResumeMethod = resolveQuiet { HomeScreenOnResumeFingerprint.method }
