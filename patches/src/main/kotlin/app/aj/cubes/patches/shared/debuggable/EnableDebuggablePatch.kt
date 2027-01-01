@@ -8,6 +8,7 @@ private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/androi
 val enableDebuggablePatch = resourcePatch(
     name = "Enable debuggable",
     description = "Sets android:debuggable=\"true\" in AndroidManifest.xml.",
+    default = false,
 ) {
     execute {
         document("AndroidManifest.xml").use { document ->
